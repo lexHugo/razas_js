@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Razas Paginadas";
+}
+
+<h2>🐶 Lista de Razas</h2>
+<div id="list-container"></div>
+<div id="pagination"></div>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    #list-container {
+        margin-bottom: 20px;
+    }
+
+    .item {
+        padding: 5px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    #pagination button {
+        margin: 0 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    #pagination button.active {
+        font-weight: bold;
+        background-color: #eee;
+    }
+</style>
+
+<script>
+    // Simulamos 100 razas
+    const razas = Array.from({ length: 100 }, (_, i) => `Raza #${i + 1}`);
+    const itemsPorPagina = 10;
+    let paginaActual = 1;
+
+    function mostrarLista() {
+        const inicio = (paginaActual - 1) * itemsPorPagina;
+        const fin = inicio + itemsPorPagina;
+        const items = razas.slice(inicio, fin);
+
+        const contenedor = document.getElementById("list-container");
+        contenedor.innerHTML = items.map(item => `<div class="item">${item}</div>`).join("");
+    }
+
+    function mostrarPaginacion() {
+        const totalPaginas = Math.ceil(razas.length / itemsPorPagina);
+        const paginacion = document.getElementById("pagination");
+        paginacion.innerHTML = "";
+
+        for (let i = 1; i <= totalPaginas; i++) {
+            const btn = document.createElement("button");
+            btn.textContent = i;
+            btn.className = i === paginaActual ? "active" : "";
+            btn.onclick = () => {
+                paginaActual = i;
+                mostrarLista();
+                mostrarPaginacion();
+            };
+            paginacion.appendChild(btn);
+        }
+    }
+
+    mostrarLista();
+    mostrarPaginacion();
+</script>
